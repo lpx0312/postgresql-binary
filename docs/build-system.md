@@ -6,7 +6,7 @@
 >
 > 基础镜像（CentOS 7 + devtoolset + OpenSSL 1.1.1w + patchelf）与 Redis 项目同构，
 > 本文只记录 PostgreSQL 的差异和踩坑；通用原理见
-> [redis-binary/docs/build-system.md](https://github.com/lpx0312/redis-binary/blob/main/docs/build-system.md)。
+> [redis-binary/docs/build-system.md](https://github.com/lpx0312/redis-binary/blob/master/docs/build-system.md)。
 
 ## 1. 与 Redis 方案的异同
 
