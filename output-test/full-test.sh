@@ -18,6 +18,8 @@ PKG=$(ls -d "$BASE"/postgresql-*-linux-*/ | head -1)
 PGDATA=$BASE/data
 SOCKDIR=$BASE/sock
 PORT=15432
+# 测试角色密码：默认值仅用于本地冒烟，真实环境用环境变量覆盖
+TEST_PASSWORD="${TEST_PASSWORD:-test-only-not-secret}"
 # psql/createdb/pg_dump 等客户端默认以 OS 用户名连库,统一用 postgres 超级用户
 export PGUSER=postgres
 cd "$PKG"
@@ -83,11 +85,11 @@ echo "pg_dump/pg_restore OK"
 
 echo "===== 7. 密码认证(scram-sha-256) ====="
 bin/psql -h "$SOCKDIR" -p "$PORT" -d postgres -qc \
-    "CREATE ROLE testuser LOGIN PASSWORD 'test123';"
+    "CREATE ROLE testuser LOGIN PASSWORD '${TEST_PASSWORD}';"
 # 本地 socket 认证改为 scram(PG14+ 默认密码加密即 scram),reload 生效
 sed -i 's/^\(local[[:space:]]\+all[[:space:]]\+all[[:space:]]\+\)trust/\1scram-sha-256/' "$PGDATA/pg_hba.conf"
 bin/pg_ctl -D "$PGDATA" reload
-PGPASSWORD=test123 bin/psql -h "$SOCKDIR" -p "$PORT" -U testuser -d postgres -tAc 'SELECT 1;'
+PGPASSWORD=$TEST_PASSWORD bin/psql -h "$SOCKDIR" -p "$PORT" -U testuser -d postgres -tAc 'SELECT 1;'
 if PGPASSWORD=wrongpass bin/psql -h "$SOCKDIR" -p "$PORT" -U testuser -d postgres -tAc 'SELECT 1' 2>/dev/null; then
     echo "FAIL: 错误密码不应通过认证"; exit 1
 fi
