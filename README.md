@@ -12,6 +12,13 @@
 > （编译机 glibc ≤ 运行机 glibc 即可），与发行版无关。2.17 是主流系统的最低公约数，
 > 一档通吃，无需多档。
 
+## 文档
+
+- [安装部署手册](docs/install-guide.md)
+- [手动测试手册](docs/manual-test-guide.md)
+- [构建体系](docs/build-system.md)
+- [真机测试报告](docs/test-report.md)
+
 ## 产物
 
 每次构建产出（以 `17.5` 为例）：
